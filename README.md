@@ -47,7 +47,56 @@ The dataset is not included in this repository due to its size.
 
 ## Project Status
 
-The project is currently under development.
+
+## Project Progress
+
+- [x] Dataset exploration and validation
+- [x] Data preprocessing
+- [x] System design
+- [x] Google Colab GPU configuration
+- [x] FCN-ResNet50 implementation and training
+- [ ] U-Net implementation and training
+- [ ] DeepLabV3 implementation and training
+- [ ] Final model evaluation and comparison
+- [ ] Decision-support prototype development
+
+## Preliminary Model Results
+
+The FCN-ResNet50 baseline was trained for 10 epochs using
+an NVIDIA Tesla T4 GPU in Google Colab.
+
+The best checkpoint was selected at epoch 8 based on
+the highest validation Dice score.
+
+| Metric | FCN-ResNet50 |
+|---|---:|
+| Selected Epoch | 8/10 |
+| Training Loss | 0.1091 |
+| Validation Loss | 0.1531 |
+| Water IoU | 59.10% |
+| Dice Score | 74.29% |
+| Precision | 71.01% |
+| Recall | 77.89% |
+
+These results represent validation performance.
+Final test-set evaluation will be conducted separately.
+
+### Training and Validation Loss
+
+![FCN Loss Curve](outputs/training/fcn/fcn_loss_curve.png)
+
+### Validation Performance
+
+![FCN Validation Metrics](outputs/training/fcn/fcn_validation_metrics.png)
+
+### Experimental Files
+
+- [Training History](outputs/training/fcn/fcn_training_history.csv)
+- [Google Colab Notebook](notebooks/FYP_Model_Training.ipynb)
+
+Trained model checkpoints are stored separately due to
+their file size.
+
 
 ## Disclaimer
 
