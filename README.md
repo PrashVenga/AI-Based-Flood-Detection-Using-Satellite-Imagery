@@ -45,17 +45,14 @@ The dataset is not included in this repository due to its size.
 - Google Colab
 - GitHub
 
-## Project Status
-
-
-## Project Progress
+## Project Progress Status
 
 - [x] Dataset exploration and validation
 - [x] Data preprocessing
 - [x] System design
 - [x] Google Colab GPU configuration
 - [x] FCN-ResNet50 implementation and training
-- [ ] U-Net implementation and training
+- [x] U-Net implementation and training
 - [ ] DeepLabV3 implementation and training
 - [ ] Final model evaluation and comparison
 - [ ] Decision-support prototype development
