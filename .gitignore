@@ -1,0 +1,27 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Datasets
+dataset/
+datasets/
+
+# Trained model checkpoints
+checkpoints/
+*.pth
+*.pt
+
+# Virtual environments
+venv/
+.venv/
+
+# Temporary and editor files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Private configuration files
+.env
+
+# Report documents
+report/
