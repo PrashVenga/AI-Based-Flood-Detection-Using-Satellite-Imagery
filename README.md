@@ -13,8 +13,9 @@ The project compares three established segmentation architectures:
 - U-Net
 - DeepLabV3
 
-The selected model will be integrated into a proof-of-concept
-decision-support prototype.
+The selected U-Net model has been integrated into FloodScope AI,
+a functional proof-of-concept decision-support prototype for
+satellite-based water segmentation and visualisation.
 
 ## Dataset
 
@@ -38,6 +39,11 @@ The dataset is not included in this repository due to its size.
 | train_unet.py | U-Net segmentation model training |
 | train_deeplabv3.py | DeepLabV3 segmentation model training |
 | evaluate.py | Independent test-set model evaluation |
+| inference.py | Trained U-Net integration and inference pipeline |
+| prototype_visualisation.py | Water mask and overlay generation |
+| test_export.py | GeoTIFF export verification |
+| app.py | FloodScope AI Streamlit application |
+| config.toml | Application theme and server configuration |
 
 ## Development Environment
 
@@ -46,6 +52,7 @@ The dataset is not included in this repository due to its size.
 - PyTorch
 - Google Colab
 - GitHub
+- Streamlit
 
 ## Project Progress
 
@@ -60,7 +67,11 @@ The dataset is not included in this repository due to its size.
 - [x] Comparative model analysis
 - [x] Qualitative segmentation analysis
 - [x] Model selection for prototype integration
-- [ ] Decision-support prototype development
+- [x] Local model integration
+- [x] Satellite imagery inference pipeline
+- [x] Decision-support prototype development
+- [x] Segmentation visualisation
+- [x] GeoTIFF export functionality
 - [ ] System testing
 - [ ] Final documentation and submission
 
@@ -175,6 +186,140 @@ primary model selection criterion.
 This selection does not establish U-Net as universally
 superior to the other architectures.
 
+## FloodScope AI — Decision-Support Prototype
+
+FloodScope AI is a locally hosted Streamlit application
+that integrates the trained U-Net segmentation model
+with an interactive satellite imagery analysis interface.
+
+### Prototype Features
+
+- Sentinel-1 GeoTIFF image upload
+- Input dimension and channel validation
+- Training-based image normalisation
+- CPU-based U-Net inference
+- Predicted water coverage calculation
+- Pixel-level segmentation visualisation
+- Satellite imagery and prediction overlay
+- Georeferenced GeoTIFF mask export
+
+### Application Interface
+
+#### Initial Interface
+
+![FloodScope AI Home](outputs/prototype/screenshots/floodscope_home.png)
+
+#### Analysis Dashboard
+
+![FloodScope AI Dashboard](outputs/prototype/screenshots/floodscope_dashboard.png)
+
+#### GeoTIFF Export
+
+![FloodScope AI Export](outputs/prototype/screenshots/floodscope_export.png)
+
+### Prototype Demonstration Results
+
+The Paraguay_1029191 Sentinel-1 sample was processed
+through the developed interface.
+
+| Parameter | Result |
+|---|---:|
+| Input dimensions | 512 x 512 |
+| Input channels | 2 (VV and VH) |
+| Valid input pixels | 262,144 |
+| Predicted water pixels | 52,628 |
+| Predicted non-water pixels | 209,516 |
+| Predicted water coverage | 20.08% |
+| Model inference time | 0.533 seconds |
+| Processing device | CPU |
+
+The prediction results were consistent with the
+previous script-based inference test.
+
+Inference time represents an individual execution
+and may vary depending on hardware and system load.
+
+### Segmentation Visualisation
+
+![Prototype Segmentation Results](outputs/prototype/prototype_segmentation.png)
+
+### Local Development Environment
+
+| Component | Verified Version |
+|---|---|
+| Python | 3.13.5 |
+| PyTorch | 2.15.0+cpu |
+| Torchvision | 0.29.2+cpu |
+| Rasterio | 1.5.0 |
+| Segmentation Models PyTorch | 0.6.0 |
+| Streamlit | 1.68.0 |
+
+### Running FloodScope AI Locally
+
+1. Clone or download this repository.
+
+2. Open the repository folder in Visual Studio Code.
+
+3. Install the required Python dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+4. Obtain the trained U-Net checkpoint provided separately.
+
+5. Place the checkpoint in:
+
+```text
+checkpoints/unet_best.pth
+```
+
+6. Ensure the original training normalisation statistics
+   are available at:
+
+```text
+outputs/preprocessing/normalisation_stats.json
+```
+
+7. Launch the application:
+
+```bash
+python -m streamlit run app.py
+```
+
+8. Open the application in a web browser:
+
+```text
+http://localhost:8501
+```
+
+9. Upload a supported Sentinel-1 GeoTIFF image and
+   select Run Analysis.
+
+### Supported Input
+
+- GeoTIFF format
+- 512 x 512 pixels
+- Two polarisation channels: VV followed by VH
+- Preprocessed Sentinel-1 imagery in decibels
+- Valid coordinate reference system
+- Maximum upload size: 20 MB
+
+Input imagery must be consistent with the
+Sen1Floods11 training data.
+
+### Segmentation Output Format
+
+| Pixel Value | Classification |
+|---:|---|
+| 0 | Predicted non-water |
+| 1 | Predicted water |
+| 255 | Invalid input / NoData |
+
+The exported GeoTIFF retains the source coordinate
+reference system, spatial transformation and pixel
+dimensions.
+
 ## Experimental Files
 
 ### Training
@@ -199,11 +344,18 @@ superior to the other architectures.
 Trained model checkpoints are stored separately due to
 their file size.
 
-The selected U-Net checkpoint will be used during
-prototype development.
+FloodScope AI uses the selected U-Net ResNet50 checkpoint
+from epoch 9.
+
+The checkpoint must be placed in the local checkpoints
+directory before launching the application.
 
 The original training normalisation statistics are
-retained to ensure consistent preprocessing during inference.
+included in this repository to ensure consistent
+preprocessing during inference.
+
+No additional model training is required to operate
+the prototype.
 
 ## Limitations
 
@@ -212,6 +364,10 @@ retained to ensure consistent preprocessing during inference.
 - Smaller and fragmented water regions may remain undetected.
 - Predictions may include permanent water bodies rather than
   exclusively newly flooded areas.
+- The prototype supports individual 512 x 512 Sentinel-1 images.
+- Polarisation order and radiometric calibration cannot be
+  automatically verified.
+- Processing performance may vary depending on local hardware.
 
 ## Disclaimer
 

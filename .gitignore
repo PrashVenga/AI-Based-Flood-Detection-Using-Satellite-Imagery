@@ -25,3 +25,6 @@ Thumbs.db
 
 # Report documents
 report/
+
+# Local prototype test imagery
+sample_images/
