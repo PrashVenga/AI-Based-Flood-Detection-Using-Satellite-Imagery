@@ -28,3 +28,6 @@ report/
 
 # Local prototype test imagery
 sample_images/
+
+# Generated system testing inputs
+test_inputs/

@@ -44,6 +44,9 @@ The dataset is not included in this repository due to its size.
 | test_export.py | GeoTIFF export verification |
 | app.py | FloodScope AI Streamlit application |
 | config.toml | Application theme and server configuration |
+| generate_test_inputs.py | Generation of invalid inputs for system testing |
+| test_performance.py | CPU performance and prediction consistency testing |
+| plot_performance.py | System performance comparison visualisation |
 
 ## Development Environment
 
@@ -72,7 +75,13 @@ The dataset is not included in this repository due to its size.
 - [x] Decision-support prototype development
 - [x] Segmentation visualisation
 - [x] GeoTIFF export functionality
-- [ ] System testing
+- [x] Functional testing
+- [x] Input validation and error-handling testing
+- [x] System performance testing
+- [x] Prediction consistency testing
+- [x] System reset and recovery testing
+- [x] Evaluation against project requirements
+- [ ] Critical evaluation and reflection
 - [ ] Final documentation and submission
 
 ## Model Training Results
@@ -320,6 +329,162 @@ The exported GeoTIFF retains the source coordinate
 reference system, spatial transformation and pixel
 dimensions.
 
+## System Testing and Validation
+
+FloodScope AI was evaluated through 18 system test cases
+covering functionality, integration, input validation,
+error handling, reliability and processing performance.
+
+### Overall Testing Results
+
+| Indicator | Result |
+|---|---:|
+| Total test cases | 18 |
+| Passed test cases | 17 |
+| Performance measurement completed | 1 |
+| Failed test cases | 0 |
+| Invalid input rejection | 6/6 |
+| Repeated prediction consistency | 15/15 |
+| System reset functionality | PASS |
+| Recovery after invalid input | PASS |
+
+Performance testing was recorded as complete rather than
+pass because no numerical processing-time threshold was
+established before testing.
+
+### Functional Testing
+
+Three Sentinel-1 samples with different water distributions
+were processed through the application.
+
+| Parameter | USA | India | Paraguay |
+|---|---:|---:|---:|
+| Valid input pixels | 262,144 | 262,144 | 262,144 |
+| Predicted water pixels | 1,852 | 1,480 | 52,628 |
+| Predicted water coverage | 0.71% | 0.56% | 20.08% |
+| Model inference time | 1.694 s | 0.694 s | 0.811 s |
+| Functional status | PASS | PASS | PASS |
+
+### Input Validation and Error Handling
+
+| Test ID | Test condition | Outcome |
+|---|---|---|
+| T09 | Unsupported file format | PASS |
+| T10 | Incorrect image dimensions | PASS |
+| T11 | Incorrect band count | PASS |
+| T12 | Invalid GeoTIFF content | PASS |
+| T16 | Missing coordinate reference system | PASS |
+| T17 | No valid input pixels | PASS |
+
+All six invalid inputs were rejected without displaying
+segmentation results.
+
+The invalid GeoTIFF test identified an opportunity to
+simplify technical error messages for non-technical users.
+
+### CPU Performance Testing
+
+Performance testing consisted of five measured executions
+per sample, following an initial warm-up execution.
+
+| Metric | USA | India | Paraguay |
+|---|---:|---:|---:|
+| Mean inference time | 0.467 s | 0.416 s | 0.434 s |
+| Minimum inference time | 0.431 s | 0.404 s | 0.409 s |
+| Maximum inference time | 0.515 s | 0.434 s | 0.478 s |
+| Standard deviation | 0.034 s | 0.011 s | 0.029 s |
+| Mean pipeline time | 0.505 s | 0.451 s | 0.473 s |
+| Prediction consistency | PASS | PASS | PASS |
+
+Overall mean inference time: approximately 0.439 seconds.
+
+Overall mean processing pipeline time: approximately
+0.476 seconds.
+
+All 15 repeated predictions were identical to their
+corresponding reference masks.
+
+![System Performance Comparison](outputs/testing/system_performance_comparison.png)
+
+The recorded pipeline times include image processing,
+model inference, visualisation preparation and GeoTIFF
+generation. Initial model loading, browser rendering
+and file transfer are excluded.
+
+### System Reset and Recovery
+
+T15 verified that removing an uploaded image clears
+the previous analysis results and restores the initial
+application interface.
+
+T18 verified that the application can resume normal
+operation after rejecting an invalid input.
+
+The recovered Paraguay analysis reproduced the expected
+52,628 predicted water pixels and 20.08% water coverage.
+
+### Evaluation Against Requirements
+
+The prototype was evaluated against eight functional
+requirements and five non-functional requirements.
+
+The core processing, segmentation and visualisation
+functions were implemented successfully.
+
+However, flood-specific identification requirements
+were considered partially satisfied because the model
+cannot independently distinguish newly flooded areas
+from permanent water bodies.
+
+Usability was assessed through developer testing and
+interface inspection rather than independent end-user
+evaluation.
+
+### Testing Evidence
+
+- [Consolidated System Test Results](outputs/testing/system_test_results.csv)
+- [Individual Performance Test Runs](outputs/testing/performance_test_runs.csv)
+- [Performance Test Summary](outputs/testing/performance_test_summary.csv)
+- [System Testing Screenshots](outputs/testing/screenshots/)
+- [Invalid Input Generation Script](scripts/generate_test_inputs.py)
+- [Performance Testing Script](scripts/test_performance.py)
+- [Performance Visualisation Script](scripts/plot_performance.py)
+
+### Reproducing System Tests
+
+Place the three supported Sentinel-1 demonstration images
+in the local sample_images directory:
+
+- USA_1049586_S1Hand.tif
+- India_952728_S1Hand.tif
+- Paraguay_1029191_S1Hand.tif
+
+Ensure the trained U-Net checkpoint and normalisation
+statistics are available before running the tests.
+
+Generate invalid test inputs:
+
+```bash
+python scripts/generate_test_inputs.py
+```
+
+Execute repeated performance and consistency testing:
+
+```bash
+python scripts/test_performance.py
+```
+
+Generate the performance comparison graph:
+
+```bash
+python scripts/plot_performance.py
+```
+
+Testing results demonstrate functional reliability
+within the controlled experimental conditions.
+They do not establish suitability for operational
+emergency response.
+
 ## Experimental Files
 
 ### Training
@@ -368,6 +533,14 @@ the prototype.
 - Polarisation order and radiometric calibration cannot be
   automatically verified.
 - Processing performance may vary depending on local hardware.
+- System testing was limited to three supported satellite images
+  and six controlled invalid input conditions.
+- Independent end-user usability testing was not conducted.
+- Some error messages require further simplification.
+- Spatial reference validation could be performed before inference
+  to avoid unnecessary processing.
+- Performance measurements exclude model initialisation,
+  browser rendering and file transfer.
 
 ## Disclaimer
 

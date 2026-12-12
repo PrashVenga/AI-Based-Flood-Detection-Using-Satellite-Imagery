@@ -1,0 +1,19 @@
+Test_ID,Test_Category,Test_Case,Expected_Outcome,Actual_Outcome,Status
+T01,Functional,Application launch,Interface loads successfully,Interface launched successfully,PASS
+T02,Integration,Model initialisation,U-Net checkpoint loads correctly,Epoch 9 checkpoint loaded successfully,PASS
+T03,Functional,Valid image upload,Supported imagery accepted,All three valid images accepted,PASS
+T04,Functional,Water segmentation,Prediction generated,Segmentation generated for all three samples,PASS
+T05,Functional,Water coverage calculation,Consistent pixel counts and percentages,Calculated percentages verified,PASS
+T06,Functional,Segmentation visualisation,Three visualisation panels displayed,All three panels displayed successfully,PASS
+T07,Functional,GeoTIFF export,Valid georeferenced mask exported,Paraguay mask exported successfully,PASS
+T08,Functional,Different satellite images,Results update for different inputs,Three different images processed successfully,PASS
+T09,Input Validation,Unsupported file format,PNG file rejected,Upload rejected,PASS
+T10,Input Validation,Incorrect image dimensions,Unsupported dimensions rejected,512 x 512 requirement enforced,PASS
+T11,Input Validation,Incorrect band count,Single-band imagery rejected,Two-band requirement enforced,PASS
+T12,Error Handling,Invalid GeoTIFF content,Processing error handled,File format error displayed,PASS
+T13,Reliability,Repeated prediction consistency,Identical masks across repeated executions,15 out of 15 pixel-by-pixel comparisons passed,PASS
+T14,Performance,CPU processing performance,Processing times measured and recorded,Mean inference 0.439 s and mean pipeline 0.476 s,COMPLETE
+T15,Functional,Image removal,Previous results cleared,Previous results cleared and initial interface restored with screenshot evidence,PASS
+T16,Input Validation,Missing spatial reference,Image without CRS rejected,Missing CRS error displayed,PASS
+T17,Input Validation,No valid input pixels,All-NoData image rejected,No valid pixels error displayed,PASS
+T18,Reliability,Recovery after invalid input,Normal operation resumes without restart,Successful recovery demonstrated with screenshot evidence,PASS
