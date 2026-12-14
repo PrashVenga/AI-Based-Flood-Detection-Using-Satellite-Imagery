@@ -269,6 +269,30 @@ and may vary depending on hardware and system load.
 | Segmentation Models PyTorch | 0.6.0 |
 | Streamlit | 1.68.0 |
 
+### Recommended Download — Complete Prototype
+
+For easier installation, download the complete prototype package
+from the supporting artefacts folder:
+
+https://drive.google.com/drive/folders/1WAUA3Hq58Bzdyww-4aqJ7-DHHPB7BLs2
+
+Download FloodScope_AI_Complete_Prototype.zip and extract it.
+
+The package includes the source code, trained U-Net checkpoint,
+normalisation statistics and demonstration satellite images
+in their required directory locations.
+
+Install the required dependencies:
+
+    python -m pip install -r requirements.txt
+
+Launch the application:
+
+    python -m streamlit run app.py
+
+No manual checkpoint placement or additional model training
+is required.
+
 ### Running FloodScope AI Locally
 
 1. Clone or download this repository.
