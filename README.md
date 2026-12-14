@@ -545,8 +545,9 @@ FloodScope AI.
 
 ### Repository Access
 
-This repository is private. Authorised access is required
-to retrieve the project source code and experimental records.
+This repository is publicly accessible. Users can retrieve
+the project source code and experimental records without
+requiring authorised access.
 
 ## Limitations
 
