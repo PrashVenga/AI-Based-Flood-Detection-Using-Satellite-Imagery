@@ -22,10 +22,13 @@ satellite-based water segmentation and visualisation.
 The project uses the hand-labelled subset of the Sen1Floods11 dataset,
 with Sentinel-1 VV and VH polarisation channels.
 
-Official dataset:
+The dataset was obtained through Kaggle and was originally
+developed by Bonafilia et al. (2020).
+
+Official dataset repository:
 https://github.com/cloudtostreet/Sen1Floods11
 
-The dataset is not included in this repository due to its size.
+The complete dataset is not included in this repository due to its size.
 
 ## Repository Structure
 
@@ -81,8 +84,11 @@ The dataset is not included in this repository due to its size.
 - [x] Prediction consistency testing
 - [x] System reset and recovery testing
 - [x] Evaluation against project requirements
-- [ ] Critical evaluation and reflection
-- [ ] Final documentation and submission
+- [x] Critical evaluation and reflection
+- [x] User guide documentation
+- [x] Consolidated system testing documentation
+- [x] Repository and artefact access documentation
+- [ ] Final submission
 
 ## Model Training Results
 
@@ -275,7 +281,12 @@ and may vary depending on hardware and system load.
 python -m pip install -r requirements.txt
 ```
 
-4. Obtain the trained U-Net checkpoint provided separately.
+4. Download the trained U-Net checkpoint and demonstration
+   satellite images from the supporting artefacts folder:
+
+   https://drive.google.com/drive/folders/1WAUA3Hq58Bzdyww-4aqJ7-DHHPB7BLs2
+
+   Place the demonstration images in the local sample_images directory.
 
 5. Place the checkpoint in:
 
@@ -504,23 +515,38 @@ emergency response.
 - [Test-Set Evaluation Results](outputs/evaluation/model_comparison.csv)
 - [Training Normalisation Statistics](outputs/preprocessing/normalisation_stats.json)
 
-## Model Checkpoints
 
-Trained model checkpoints are stored separately due to
-their file size.
+## Supporting Artefacts and Model Checkpoint
 
-FloodScope AI uses the selected U-Net ResNet50 checkpoint
-from epoch 9.
+The trained U-Net ResNet50 checkpoint from epoch 9 and
+three demonstration Sentinel-1 images are distributed
+separately through Google Drive.
 
-The checkpoint must be placed in the local checkpoints
-directory before launching the application.
+### Download
 
-The original training normalisation statistics are
-included in this repository to ensure consistent
-preprocessing during inference.
+https://drive.google.com/drive/folders/1WAUA3Hq58Bzdyww-4aqJ7-DHHPB7BLs2
+
+### Required File Locations
+
+| File | Local Directory |
+|---|---|
+| unet_best.pth | checkpoints/ |
+| USA_1049586_S1Hand.tif | sample_images/ |
+| India_952728_S1Hand.tif | sample_images/ |
+| Paraguay_1029191_S1Hand.tif | sample_images/ |
+
+The original training normalisation statistics are included
+in the repository at:
+
+outputs/preprocessing/normalisation_stats.json
 
 No additional model training is required to operate
-the prototype.
+FloodScope AI.
+
+### Repository Access
+
+This repository is private. Authorised access is required
+to retrieve the project source code and experimental records.
 
 ## Limitations
 
